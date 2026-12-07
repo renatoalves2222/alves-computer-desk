@@ -1,0 +1,23 @@
+# Compila o app Alves computer (Windows, Android, Linux e macOS) com o workflow oficial do RustDesk.
+# Disparo manual: Actions > "Alves computer - build" > Run workflow.
+# Os instaladores ficam na release com a tag informada.
+name: Alves computer - build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da release com os instaladores"
+        default: "alves-1.5.4"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ inputs.tag }}
+      publish-update-metadata: false
